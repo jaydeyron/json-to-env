@@ -6,7 +6,7 @@
     <vendor url="https://github.com/jaydeyron">jaydeyron</vendor>
 
     <description><![CDATA[
-        A specialized utility for converting Licious Vault JSON configurations into
+        A specialized utility for converting Vault JSON configurations into
         semicolon-separated environment variables.
         <br><br>
         <b>Features:</b>
