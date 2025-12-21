@@ -3,33 +3,46 @@ package com.jaydeyron.jsontoenv
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.ToolWindow
 import com.intellij.openapi.wm.ToolWindowFactory
-import com.intellij.ui.components.JBLabel
-import com.intellij.ui.components.JBPanel
 import com.intellij.ui.content.ContentFactory
-import javax.swing.JButton
-import kotlin.random.Random
+import java.awt.BorderLayout
+import javax.swing.*
 
-class MyToolWindowFactory : ToolWindowFactory {
+class MyToolWindow : ToolWindowFactory {
+
     override fun shouldBeAvailable(project: Project) = true
 
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
-        val myToolWindow = MyToolWindow()
-        val content = ContentFactory.getInstance().createContent(myToolWindow.getContent(), null, false)
-        toolWindow.contentManager.addContent(content)
-    }
+        val mainPanel = JPanel(BorderLayout(8, 8))
 
-    class MyToolWindow {
-        private val content = JBPanel<JBPanel<*>>().apply {
-            val label = JBLabel("The random number is: ?")
+        // Input: JSON
+        val jsonInputArea = JTextArea()
+        jsonInputArea.lineWrap = true
+        jsonInputArea.wrapStyleWord = true
 
-            add(label)
-            add(JButton("Shuffle").apply {
-                addActionListener {
-                    label.text = "The random number is: " + Random(System.currentTimeMillis()).nextInt(1000)
-                }
-            })
+        // Output: ENV
+        val envOutputArea = JTextArea()
+        envOutputArea.isEditable = false
+        envOutputArea.lineWrap = true
+        envOutputArea.wrapStyleWord = true
+
+        val splitPane = JSplitPane(
+            JSplitPane.VERTICAL_SPLIT,
+            JScrollPane(jsonInputArea),
+            JScrollPane(envOutputArea)
+        )
+        splitPane.resizeWeight = 0.65
+
+        val convertButton = JButton("Convert JSON → ENV")
+        convertButton.addActionListener {
+            envOutputArea.text = Converter.jsonToEnv(jsonInputArea.text)
         }
 
-        fun getContent(): JBPanel<JBPanel<*>> = content
+        mainPanel.add(splitPane, BorderLayout.CENTER)
+        mainPanel.add(convertButton, BorderLayout.SOUTH)
+
+        val content = ContentFactory.getInstance()
+            .createContent(mainPanel, null, false)
+
+        toolWindow.contentManager.addContent(content)
     }
 }
