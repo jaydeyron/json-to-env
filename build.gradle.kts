@@ -21,8 +21,7 @@ dependencies {
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
 
 
-        // Add plugin dependencies for compilation here, example:
-        // bundledPlugin("com.intellij.java")
+         bundledPlugin("com.intellij.java")
         implementation("org.json:json:20240303")
     }
 }

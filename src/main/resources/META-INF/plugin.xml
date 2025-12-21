@@ -1,33 +1,39 @@
-<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
     <id>com.jaydeyron.json-to-env</id>
 
-    <!-- Public plugin name should be written in Title Case.
-         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
     <name>Json-to-env</name>
 
-    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
+    <vendor url="https://github.com/jaydeyron">jaydeyron</vendor>
 
-    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
-         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        Enter short description for your plugin here.<br>
-        <em>most HTML tags may be used</em>
+        A specialized utility for converting Licious Vault JSON configurations into
+        semicolon-separated environment variables.
+        <br><br>
+        <b>Features:</b>
+        <ul>
+            <li>Sorted key-value pairs.</li>
+            <li>Semicolon (;) delimited output.</li>
+            <li>Centered, aesthetically pleasing popup interface.</li>
+            <li>Automatic clipboard copy on conversion.</li>
+        </ul>
+        <br>
+        <em>Usage: Navigate to <b>Tools > Convert JSON to ENV...</b> or use <b>Ctrl+Alt+J</b>.</em>
     ]]></description>
 
-    <!-- Product and plugin compatibility requirements.
-         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <depends>com.intellij.modules.platform</depends>
 
     <resource-bundle>messages.MyMessageBundle</resource-bundle>
-    <!-- Extensions defined by the plugin.
-         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
-    <extensions defaultExtensionNs="com.intellij">
-        <toolWindow
-                id="JSON to ENV"
-                factoryClass="com.jaydeyron.jsontoenv.MyToolWindow"
-                icon="AllIcons.Toolwindows.ToolWindowPalette"/>
-    </extensions>
+
+    <actions>
+        <action id="com.jaydeyron.jsontoenv.ShowConverterAction"
+                class="com.jaydeyron.jsontoenv.ShowConverterAction"
+                text="json-to-env"
+                description="Opens a centered popup to convert Vault JSON to environment variables">
+
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <keyboard-shortcut keymap="$default" first-keystroke="control alt J"/>
+        </action>
+    </actions>
+
 </idea-plugin>
